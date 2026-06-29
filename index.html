@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Professional Password Strength Checker - Analyze password security with real-time feedback, entropy calculation, and advanced cybersecurity features.">
+    <meta name="keywords" content="password strength, password checker, cybersecurity, password analyzer">
+    <meta name="author" content="Security Expert">
+    <title>CyberGuard - Password Strength Checker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Particle Background Animation -->
+    <div id="particleBackground" class="particle-background" aria-hidden="true"></div>
+
+    <!-- Matrix Rain Background -->
+    <canvas id="matrixCanvas" class="matrix-canvas" aria-hidden="true"></canvas>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon">🛡️</span>
+                    <h1>CyberGuard</h1>
+                </div>
+                <nav class="header-nav">
+                    <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark/light mode" title="Toggle Theme (T)">
+                        <span class="theme-icon">🌙</span>
+                    </button>
+                    <button id="helpButton" class="help-button" aria-label="Show help" title="Help (H)">
+                        <span>?</span>
+                    </button>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Hero Section -->
+            <section class="hero" aria-label="Introduction">
+                <h2>Password Strength Analyzer</h2>
+                <p>Comprehensive security analysis with real-time feedback and entropy calculation</p>
+            </section>
+
+            <!-- Two Column Layout -->
+            <div class="layout-wrapper">
+                <!-- Left Column: Password Checker -->
+                <section class="left-column">
+                    <!-- Password Input Card -->
+                    <article class="card password-card" aria-labelledby="passwordCardTitle">
+                        <h3 id="passwordCardTitle" class="card-title">
+                            <span class="card-icon">🔐</span> Password Checker
+                        </h3>
+
+                        <div class="input-group">
+                            <label for="passwordInput">Enter Your Password</label>
+                            <div class="input-wrapper">
+                                <input 
+                                    type="password" 
+                                    id="passwordInput" 
+                                    class="password-input"
+                                    placeholder="Type your password here..."
+                                    aria-label="Password input"
+                                    autocomplete="off"
+                                >
+                                <button 
+                                    id="togglePasswordBtn" 
+                                    class="toggle-password-btn"
+                                    aria-label="Toggle password visibility"
+                                    title="Toggle Visibility (V)"
+                                >
+                                    <span class="toggle-icon">👁️</span>
+                                </button>
+                                <button 
+                                    id="copyPasswordBtn" 
+                                    class="copy-password-btn"
+                                    aria-label="Copy password to clipboard"
+                                    title="Copy Password (C)"
+                                >
+                                    <span class="copy-icon">📋</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Strength Indicator -->
+                        <div class="strength-section" aria-labelledby="strengthTitle">
+                            <h4 id="strengthTitle">Password Strength</h4>
+                            
+                            <!-- Strength Progress Bar -->
+                            <div class="strength-bar-container">
+                                <div id="strengthBar" class="strength-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="5" aria-label="Password strength"></div>
+                            </div>
+
+                            <!-- Strength Level Display -->
+                            <div class="strength-display">
+                                <span id="strengthText" class="strength-text">No password entered</span>
+                                <span id="strengthPercentage" class="strength-percentage">0%</span>
+                            </div>
+                        </div>
+
+                        <!-- Security Score -->
+                        <div class="score-section">
+                            <div class="score-card">
+                                <span class="score-label">Security Score</span>
+                                <div class="score-display">
+                                    <span id="securityScore" class="score-value">0</span>
+                                    <span class="score-unit">/100</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Requirements Checklist -->
+                        <div class="requirements-section" aria-labelledby="requirementsTitle">
+                            <h4 id="requirementsTitle">Requirements</h4>
+                            <ul class="requirements-list" role="list">
+                                <li class="requirement" role="listitem">
+                                    <span class="requirement-icon" id="req-length">✗</span>
+                                    <span class="requirement-text">Minimum 8 characters</span>
+                                </li>
+                                <li class="requirement" role="listitem">
+                                    <span class="requirement-icon" id="req-uppercase">✗</span>
+                                    <span class="requirement-text">Uppercase letter (A-Z)</span>
+                                </li>
+                                <li class="requirement" role="listitem">
+                                    <span class="requirement-icon" id="req-lowercase">✗</span>
+                                    <span class="requirement-text">Lowercase letter (a-z)</span>
+                                </li>
+                                <li class="requirement" role="listitem">
+                                    <span class="requirement-icon" id="req-number">✗</span>
+                                    <span class="requirement-text">Number (0-9)</span>
+                                </li>
+                                <li class="requirement" role="listitem">
+                                    <span class="requirement-icon" id="req-special">✗</span>
+                                    <span class="requirement-text">Special character (!@#$%^&*)</span>
+                                </li>
+                                <li class="requirement bonus" role="listitem">
+                                    <span class="requirement-icon" id="req-bonus">✗</span>
+                                    <span class="requirement-text">12+ characters (Bonus)</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Warnings Section -->
+                        <div id="warningsSection" class="warnings-section" aria-live="polite" aria-label="Security warnings">
+                            <!-- Warnings will be populated here -->
+                        </div>
+                    </article>
+
+                    <!-- Password Generator Card -->
+                    <article class="card generator-card" aria-labelledby="generatorTitle">
+                        <h3 id="generatorTitle" class="card-title">
+                            <span class="card-icon">⚡</span> Password Generator
+                        </h3>
+
+                        <div class="generator-controls">
+                            <div class="control-group">
+                                <label for="generatorLength">Password Length: <span id="lengthDisplay">16</span></label>
+                                <input 
+                                    type="range" 
+                                    id="generatorLength" 
+                                    class="generator-slider"
+                                    min="8" 
+                                    max="64" 
+                                    value="16"
+                                    aria-label="Password length slider"
+                                >
+                            </div>
+
+                            <div class="checkbox-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="genUppercase" class="generator-checkbox" checked>
+                                    <span>Uppercase (A-Z)</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="genLowercase" class="generator-checkbox" checked>
+                                    <span>Lowercase (a-z)</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="genNumbers" class="generator-checkbox" checked>
+                                    <span>Numbers (0-9)</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="genSymbols" class="generator-checkbox" checked>
+                                    <span>Symbols (!@#$%^&*)</span>
+                                </label>
+                            </div>
+
+                            <button id="generateBtn" class="btn btn-primary btn-large" aria-label="Generate strong password">
+                                Generate Strong Password
+                            </button>
+
+                            <div class="generated-password-display">
+                                <input 
+                                    type="text" 
+                                    id="generatedPassword" 
+                                    class="generated-password-input"
+                                    readonly
+                                    aria-label="Generated password"
+                                >
+                                <button id="copyGeneratedBtn" class="btn btn-icon" aria-label="Copy generated password">
+                                    📋
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                </section>
+
+                <!-- Right Column: Analytics & Stats -->
+                <section class="right-column">
+                    <!-- Entropy Analysis Card -->
+                    <article class="card entropy-card" aria-labelledby="entropyTitle">
+                        <h3 id="entropyTitle" class="card-title">
+                            <span class="card-icon">📊</span> Entropy Analysis
+                        </h3>
+
+                        <div class="entropy-metrics">
+                            <div class="metric">
+                                <span class="metric-label">Entropy Bits</span>
+                                <span id="entropyBits" class="metric-value">0</span>
+                                <span class="metric-unit">bits</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-label">Possible Combinations</span>
+                                <span id="combinationCount" class="metric-value">1</span>
+                            </div>
+                        </div>
+
+                        <!-- Entropy Progress -->
+                        <div class="entropy-bar-container">
+                            <div class="entropy-bar-label">
+                                <span>Entropy Level</span>
+                                <span id="entropyPercentage">0%</span>
+                            </div>
+                            <div id="entropyBar" class="entropy-bar"></div>
+                        </div>
+
+                        <!-- Character Set Analysis -->
+                        <div class="charset-analysis">
+                            <h4>Character Set</h4>
+                            <div class="charset-stats">
+                                <span id="charsetInfo">No input yet</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Time to Crack Card -->
+                    <article class="card crack-time-card" aria-labelledby="crackTimeTitle">
+                        <h3 id="crackTimeTitle" class="card-title">
+                            <span class="card-icon">⏱️</span> Time to Crack
+                        </h3>
+
+                        <div class="crack-time-scenarios">
+                            <div class="scenario">
+                                <span class="scenario-label">Online Attack (100 guesses/sec)</span>
+                                <span id="crackTimeOnline" class="scenario-value">∞</span>
+                            </div>
+                            <div class="scenario">
+                                <span class="scenario-label">Offline Attack (1B guesses/sec)</span>
+                                <span id="crackTimeOffline" class="scenario-value">∞</span>
+                            </div>
+                            <div class="scenario">
+                                <span class="scenario-label">GPU Attack (1T guesses/sec)</span>
+                                <span id="crackTimeGPU" class="scenario-value">∞</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Advanced Analysis Card -->
+                    <article class="card analysis-card" aria-labelledby="advancedTitle">
+                        <h3 id="advancedTitle" class="card-title">
+                            <span class="card-icon">🔍</span> Advanced Analysis
+                        </h3>
+
+                        <div class="analysis-items">
+                            <div class="analysis-item">
+                                <span class="analysis-label">Repeated Patterns</span>
+                                <span id="repeatedPatterns" class="analysis-result">None detected</span>
+                            </div>
+                            <div class="analysis-item">
+                                <span class="analysis-label">Keyboard Sequences</span>
+                                <span id="keyboardSequences" class="analysis-result">None detected</span>
+                            </div>
+                            <div class="analysis-item">
+                                <span class="analysis-label">Dictionary Words</span>
+                                <span id="dictionaryWords" class="analysis-result">None detected</span>
+                            </div>
+                            <div class="analysis-item">
+                                <span class="analysis-label">Common Passwords</span>
+                                <span id="commonPasswords" class="analysis-result">Safe</span>
+                            </div>
+                            <div class="analysis-item">
+                                <span class="analysis-label">Consecutive Characters</span>
+                                <span id="consecutiveChars" class="analysis-result">None detected</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Tips & Recommendations Card -->
+                    <article class="card tips-card" aria-labelledby="tipsTitle">
+                        <h3 id="tipsTitle" class="card-title">
+                            <span class="card-icon">💡</span> Security Tips
+                        </h3>
+                        <div id="tipsContent" class="tips-content">
+                            <p class="tip-placeholder">Enter a password to see personalized security recommendations.</p>
+                        </div>
+                    </article>
+                </section>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Security Tips</h4>
+                    <ul class="footer-tips">
+                        <li>🔒 Never reuse passwords across different websites</li>
+                        <li>🔐 Use unique passwords for every account</li>
+                        <li>📱 Enable two-factor authentication when available</li>
+                        <li>🛡️ Consider using a password manager</li>
+                        <li>⚠️ Update passwords regularly (quarterly recommended)</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Privacy & Security</h4>
+                    <p>✓ 100% Client-side processing - no data is sent to any server</p>
+                    <p>✓ No password storage or logging</p>
+                    <p>✓ All analysis happens in your browser</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 CyberGuard. Protecting your digital security. All rights reserved.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Help Modal -->
+    <div id="helpModal" class="modal" aria-hidden="true" role="dialog" aria-labelledby="helpTitle">
+        <div class="modal-content">
+            <button class="modal-close" aria-label="Close help modal">&times;</button>
+            <h2 id="helpTitle">Help & Keyboard Shortcuts</h2>
+            <div class="help-content">
+                <h3>Keyboard Shortcuts</h3>
+                <table class="shortcuts-table">
+                    <tr>
+                        <td><kbd>T</kbd></td>
+                        <td>Toggle dark/light theme</td>
+                    </tr>
+                    <tr>
+                        <td><kbd>V</kbd></td>
+                        <td>Toggle password visibility</td>
+                    </tr>
+                    <tr>
+                        <td><kbd>C</kbd></td>
+                        <td>Copy password to clipboard</td>
+                    </tr>
+                    <tr>
+                        <td><kbd>G</kbd></td>
+                        <td>Generate new password</td>
+                    </tr>
+                    <tr>
+                        <td><kbd>H</kbd></td>
+                        <td>Show this help menu</td>
+                    </tr>
+                </table>
+
+                <h3>Password Strength Levels</h3>
+                <div class="strength-guide">
+                    <div class="guide-item">
+                        <span class="guide-color very-weak"></span>
+                        <span><strong>Very Weak:</strong> Score 0-19</span>
+                    </div>
+                    <div class="guide-item">
+                        <span class="guide-color weak"></span>
+                        <span><strong>Weak:</strong> Score 20-39</span>
+                    </div>
+                    <div class="guide-item">
+                        <span class="guide-color medium"></span>
+                        <span><strong>Medium:</strong> Score 40-59</span>
+                    </div>
+                    <div class="guide-item">
+                        <span class="guide-color strong"></span>
+                        <span><strong>Strong:</strong> Score 60-79</span>
+                    </div>
+                    <div class="guide-item">
+                        <span class="guide-color very-strong"></span>
+                        <span><strong>Very Strong:</strong> Score 80-100</span>
+                    </div>
+                </div>
+
+                <h3>About Entropy</h3>
+                <p>Entropy measures the randomness and unpredictability of your password. Higher entropy means the password is harder to guess. The entropy is calculated based on the character set size and password length.</p>
+
+                <h3>Tips for Strong Passwords</h3>
+                <ul>
+                    <li>Use at least 12 characters (longer is better)</li>
+                    <li>Mix uppercase, lowercase, numbers, and special characters</li>
+                    <li>Avoid common words and keyboard patterns</li>
+                    <li>Don't use personal information (names, birthdays, etc.)</li>
+                    <li>Use a password manager for secure storage</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" role="status" aria-live="polite" aria-hidden="true"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
